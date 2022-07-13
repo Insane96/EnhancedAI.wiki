@@ -39,6 +39,8 @@ E.g. for a miner zombie the nbt would look like `{ForgeData:{"enhancedai:miner":
 
 ## Witch
 * `dark_arts`: If true, witch's able to perform dark arts and summon a new witch from a villager
+* `attack_speed`: How many ticks will the witch take to throw another potion
+* `attack_range`: How many blocks away is the witch is able to throw potions at the target
 * `avoid_target`: If true witch will avoid the target by fleeing
   * `attack_when_avoiding`: If true witch will still attack the target while fleeing
   * `flee_distance_far`: Distance from the target that will make the witch run away
