@@ -2,6 +2,10 @@
 All the following NBT Tags are stored in the `ForgeData` tag with the "enhancedai" prefix.  
 E.g. for a miner zombie the nbt would look like `{ForgeData:{"enhancedai:miner": 1b}, Attributes: ...}`.
 
+### Notes
+* Zombies are always given the Fishing and Pearling AI, they will use it only if they have a fishing rod or an Ender Pearl equipped.
+* Changing these values when them mob is already in the world (e.g. via /data command) will have no effect as the AIs are applied when they the mobs are created.
+
 ## Animal
 * `speed_multiplier_when_aggroed`: The multiplier to the movement speed of the animal when it's attacking
 
@@ -54,7 +58,3 @@ E.g. for a miner zombie the nbt would look like `{ForgeData:{"enhancedai:miner":
 * `miner`: If true, zombie's able to mine
   * `tool_only`: If true, miner zombie will mine only if they have any tool in the off-hand
   * `proper_tool_only`: If true, miner zombie will mine only if their off-hand tool can mine targeted blocks (e.g. zombies with shovels will not mine stone). Blocks that require no tool (e.g. planks) will be minable regardless of proper tool or not
-
-## Notes
-* Zombies are always given the Fishing and Pearling AI, they will use it only if they have a fishing rod or an Ender Pearl equipped.
-* Changing these values when them mob is already in the world (e.g. via /data command) will have no effect as the AIs are applied when they the mobs are created.
