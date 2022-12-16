@@ -4,7 +4,7 @@ E.g. for a miner zombie the nbt would look like `{ForgeData:{"enhancedai:miner":
 
 ### Notes
 * Zombies are always given the Fishing and Pearling AI, they will use it only if they have a fishing rod or an Ender Pearl equipped.
-* Changing these values when them mob is already in the world (e.g. via /data command) will have no effect as the AIs are applied when they the mobs are created.
+* Changing these values when the mob is already in the world (e.g. via /data command) will have no effect as the AIs are applied when they the mobs are created/loaded.
 
 ## Animal
 * `speed_multiplier_when_aggroed`: The multiplier to the movement speed of the animal when it's attacking
