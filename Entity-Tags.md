@@ -37,6 +37,7 @@ E.g. for a miner zombie the nbt would look like `{ForgeData:{"enhancedai:miner":
   * `flee_speed_far`: Speed multiplier when the skeleton avoids the target and it's farther than 'flee_distance_far' blocks from him
   * `flee_speed_near`: Speed multiplier when the skeleton avoids the target and it's within 'flee_distance_near' blocks from him
 * `shooting_range`: How many blocks away is the skeleton able to shoot the target. Vanilla is 16
+* `strafe`: If true, skeletons will strafe like vanilla.
 
 ## Spider
 * `web_thrower`: If true, spider's able to shoot cobwebs to the target
