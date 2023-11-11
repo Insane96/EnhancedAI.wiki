@@ -1,7 +1,5 @@
 ## Version 2.0.2
-* [[Entity Tags|[2.0.2]-Entity-Tags]]
-
-### [[Properties|[Version-4.8]-Mobs]]
+* [[NBT Tags|[2.0.2]-NBT-Tags]]
 
 ## Version 1.15.4 and below
 (MC 1.19+ only)
