@@ -1,5 +1,5 @@
 ## Version 2.0.2
-* [[Entity Type Tags|[2.0.2]-Entity-Type-Tags]]
+* [[Tags|[2.0.2]-Tags]]
 * [[NBT Tags|[2.0.2]-NBT-Tags]]
 * [[JSON Config|[2.0.2]-JSON-Config]]
 
