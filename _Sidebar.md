@@ -1,8 +1,8 @@
 ## Version 3
-* [[Data Keys|[3.0.0]-Data Keys]]
-* [[Tags|[3.0.0]-Tags]]
-* [[NBT|[3.0.0]-NBT]]
-* [[JSON Config|[3.0.0]-JSON-Config]]
+* [[Data Keys|[Version-3]-Data Keys]]
+* [[Tags|[Version-3]-Tags]]
+* [[NBT Tags|[Version-3]-NBT-Tags]]
+* [[JSON Config|[Version-3]-JSON-Config]]
 
 ## Version 2
 * [[Tags|[2.4.0]-Tags]]
