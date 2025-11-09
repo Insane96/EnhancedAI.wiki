@@ -68,6 +68,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [witch_potion_throwing](#witch_potion_throwing)
 
 # Animals
+[Back to Index](#index)
+
 ## animals_scared_attack
 * `neutral` (boolean): If true, the animal is neutral, so will attack when provoked
 * `hostile` (boolean): If true, the animal will attack the nearest player. Also follow range is reduced by 75%. `player_scared` is set to false and `neutral` is set to true.
@@ -84,6 +86,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `panic_speed_mod` (decimal): Animal's speed will be multiplied by this value when panicking
 
 # Blaze
+[Back to Index](#index)
+
 ## blaze_attack
 * `time_between_fireballs` (integer): Ticks between each fireball
 * `fireballs_shot` (integer): Fireballs shot per round
@@ -93,6 +97,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `inaccuracy` (integer): The higher the value, the less accurate the blaze is
 
 # Bugs
+[Back to Index](#index)
+
 ## silverfish_merge_with_stone
 * `chance_to_merge_with_stone` (integer): 1 in this chance for a silverfish every 2 ticks to merge with a stone
 
@@ -103,6 +109,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `horizontal_wake_up_range` (integer): XZ range on which a hurt silverfish checks for infested stone to break
 
 # Creeper
+[Back to Index](#index)
+
 ## creeper_launch
 * `launch` (boolean): If true, the creeper can launch towards its target
 * `inaccuracy` (integer): The inaccuracy of the launching creeper. The higher, the less accurate
@@ -128,6 +136,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `tnt_like` (boolean): If true, the creeper will explode when it's damaged by an explosion
 
 # Drowned
+[Back to Index](#index)
+
 ## drowning_targets
 * `drowning_targets` (boolean): If true, the drowned will try to pick up and drown players with low air
 
@@ -135,18 +145,24 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `ticks` (integer): Ticks before the drowned stops being sun resistant
 
 # Ghast
+[Back to Index](#index)
+
 ## ghast
 * `attack_cooldown` (integer): Ticks between each attack
 * `fireballs_shot` (integer): How many fireballs ghast shoot in rapid succession before cooldown
 * `shot_when_not_seen` (boolean): If true, ghast will shoot fireballs even when not seeing the target
 
 # Illager
+[Back to Index](#index)
+
 ## pillager_shoot
 * `shooting_range` (integer): The range at which the pillager can shoot
 * `shooting_cooldown` (integer): Ticks before reloading the crossbow
 * `inaccuracy` (integer): The higher the value, the less accurate the pillager is
 
 # Mobs
+[Back to Index](#index)
+
 ## vehicle_anti_cheese
 * `prevent_riding` (boolean): If true, the mob will not be able to mount vehicles
 * `break_vehicle` (boolean): If true, the mob will break vehicles when targeting entities
@@ -282,6 +298,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `last_hurt_by_axe` (long): Tracks when the mob was last hurt by an axe (used for shield breaking cooldown)
 
 # Shulker
+[Back to Index](#index)
+
 ## shulker_attack
 * `base_attack_speed` (integer): The base attack speed of the shulker. Ticks to fire is calculated as 'base_attack_speed + (0~extra_attack_speed)'
 * `extra_attack_speed` (integer): The extra attack speed of the shulker
@@ -291,6 +309,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `levitation_amplifier` (integer): The amplifier of levitation of the bullet. Note that 0 = I, 1 = II, and so on
 
 # Skeleton
+[Back to Index](#index)
+
 ## skeleton_flee_target
 * `avoid_target` (boolean): If true, the skeleton will flee from its target
 * `attack_when_avoiding` (boolean): If true, the skeleton will attack while fleeing
@@ -307,11 +327,15 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `inaccuracy` (decimal): The higher the value, the less accurate the skeleton is
 
 # Slime
+[Back to Index](#index)
+
 ## slime_jump_delay
 * `jump_delay_min` (integer): Minimum ticks between slime jumps
 * `jump_delay_max` (integer): Maximum ticks between slime jumps
 
 # Snow Golem
+[Back to Index](#index)
+
 ## snow_golems_freezing_snowballs
 * `ticks` (integer): Duration of the freezing effect in ticks
 * `stack` (boolean): If true, the freezing ticks can stack
@@ -320,12 +344,16 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `damage` (decimal): The damage dealt by snow golem snowballs
 
 # Villager
+[Back to Index](#index)
+
 ## villager_attacking
 * `fights_back_enemies` (boolean): If true, villagers will be neutral
 * `attack_below_reputation` (integer): Villagers will attack players with reputation below this value
 * `speed_multiplier` (decimal): Speed modifier applied to the villager when attacking
 
 # Witch
+[Back to Index](#index)
+
 ## allied_monsters
 * `allied_monsters` (boolean): If true, witches will throw potions at monsters to buff them
 
@@ -340,4 +368,3 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `apprentice` (boolean): If true, the witch is an apprentice and throws random potions instead of in order, with a chance to throw wrong potions
 * `use_slow_fall` (boolean): If true, witches will throw a potion of slow falling at their feet when falling for more than 8 blocks
 * `invisibility_health_threshold` (decimal): When below this health percentage, witches will throw invisibility potions at their feet
-
