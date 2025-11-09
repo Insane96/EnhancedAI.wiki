@@ -3,6 +3,7 @@
 * [[Tags|[Version-3]-Tags]]
 * [[NBT|[Version-3]-NBT]]
 * [[JSON Config|[Version-3]-JSON-Config]]
+* [[Other|[Version-3]-Other]]
 
 ## Version 2
 * [[Tags|[2.4.0]-Tags]]
