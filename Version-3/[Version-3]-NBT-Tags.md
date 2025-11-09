@@ -1,0 +1,33 @@
+These are the NBT Tags used to store data in mobs (e.g. how much sun resistance left has a drowned). These should be read only unless stated otherwise. The NBT Data is stored under mod's namespace `enhancedai` in ForgeData; for example drowned's sun resistance left would be in: `{ForgeData:{enhancedai:{sun_resistant_drowned:{time: 123}}}}`
+
+# Drowned
+## Sun Resistant Drowned (`sun_resistant_drowned`)
+* `time`: Ticks counting up until sun resistance wears off (when it reaches ticks)
+
+# Mobs
+## Item Disruption (`item_disruption`)
+* `last_disruption`: Game time of the last disruption
+
+## Shielding (`shielding`)
+* `has_shield_been_given`: Boolean that is true when the mod has already tried to give a shield to a mob
+* `last_hurt_by_axe`: Game time of the last time the mob was hurt by an axe (used for shield breaking cooldown)
+
+## Fisher (`fisher`)
+* `has_fishing_rod_been_given`: Boolean that is true when the mod has already tried to give a fishing rod to a mob
+
+## Pearler (`pearler`)
+* `has_ender_pearl_been_given`: Boolean that is true when the mod has already tried to give an ender pearl to a mob
+
+## Riding (`riding`)
+* `suffocation_while_riding`: Keeps track of suffocation damage while riding to dismount a mob is suffocating for too much time
+
+## Targeting (`targeting`)
+* `follow_ranges_processed`: Boolean that is true when the mod has already processed follow ranges changes on a mob
+* `neutral`: Boolean that is true when the mob is neutral (no attack until provoked). This can be changed but requires a mob reload
+
+# Witch
+## Dark Art (`dark_art`)
+* `performing_dark_arts`: Boolean that is true when the witch is performing dark arts (duh)
+
+## Witch Potion Throwing (`witch_potion_throwing`)
+* `invisibility_cooldown`: Ticks counting down until the witch can throw an invisibility potion again
