@@ -5,7 +5,12 @@ Range at which mobs can see you through blocks. Requires Targeting to be enabled
 ## Push Resistance (`enhancedai:push_resistance`)
 0~1 value depicting how much the mob resists being pushed (by touch, not knockback) by other mobs
 
-# MPR Data Pack
+# MPR
+## Integration
+Enhanced AI adds a property and a condition to easily manipulate Data Keys of mobs.
+Check them on the [MPR Wiki](https://github.com/Insane96/MobsPropertiesRandomness/wiki/%5BVersion-5%5D-Mobs)
+
+## Data Pack
 If Mobs Properties Randomness is installed, an integrated data pack is enabled that will change mobs stats in some ways. Please note that the following infos might be outdated.
 
 ## Iron Golems
