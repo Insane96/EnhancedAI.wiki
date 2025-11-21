@@ -25,6 +25,9 @@ These are the NBT Tags used to store data in mobs (e.g. how much sun resistance 
 * `follow_ranges_processed`: Boolean that is true when the mod has already processed follow ranges changes on a mob
 * `neutral`: Boolean that is true when the mob is neutral (no attack until provoked). This can be changed but requires a mob reload
 
+## Spawning (`spawning`)
+* `unaffected_by_features`: Boolean that if true, will prevent any feature from working on the mob
+
 # Witch
 ## Dark Art (`dark_art`)
 * `performing_dark_arts`: Boolean that is true when the witch is performing dark arts (duh)
