@@ -150,7 +150,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 ## ghast
 * `attack_cooldown` (integer): Ticks between each attack
 * `fireballs_shot` (integer): How many fireballs ghast shoot in rapid succession before cooldown
-* `shot_when_not_seen` (boolean): If true, ghast will shoot fireballs even when not seeing the target
+* `shot_when_not_seen` (boolean): If true, ghast will shoot fireballs even when not seeing the target; when it can't see the target, the cooldown between bursts is divided by 4, making it shoot much more often
 
 # Illager
 [Back to Index](#index)
@@ -259,7 +259,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `slowness/duration` (integer): Duration of slowness effect in ticks
 * `slowness/amplifier` (integer): Level of slowness effect (0 = I, 1 = II, etc.)
 * `slowness/stack_amplifier` (boolean): If true, slowness level increases with multiple hits
-* `slowness/max_slowness_amplifier` (integer): Maximum slowness level when stacking is enabled
+* `slowness/max_slowness_amplifier` (integer): The effective cap for the slowness level when stacking is enabled is actually one below this value (e.g. with the default of 2, the applied slowness will never exceed level II)
 
 ## air_steal
 * `stolen_ticks` (integer): How many ticks of air are stolen from entities when attacked by the mob
@@ -353,7 +353,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 [Back to Index](#index)
 
 ## villager_attacking
-* `fights_back_enemies` (boolean): If true, villagers will be neutral
+* `fights_back_enemies` (boolean): If true, villagers will fight back monsters that attack them (has no effect on players, see `attack_below_reputation`)
 * `attack_below_reputation` (integer): Villagers will attack players with reputation below this value
 * `speed_multiplier` (decimal): Speed modifier applied to the villager when attacking
 
