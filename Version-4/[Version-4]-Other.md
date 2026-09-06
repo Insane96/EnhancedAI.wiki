@@ -27,7 +27,7 @@ Wolves get a 5% chance every second to heal 1 hp
 Snow golems get a bonus 5 armor
 
 ### Speed Bonus
-Most mobs get a 15% movement speed bonus and 2x swim speed. The movement speed bonus is reduced to 10% when the mob is outside and it's not a full moon
+Most mobs get a 15% movement speed bonus and their swim speed multiplied by 3 (i.e. +200%, since it uses `add_multiplied_base` with amount 2). The movement speed bonus is reduced to 10% when the mob is outside and it's not a full moon
 
 ### Spiders
 Spiders get a 90% fall damage resistance and a 5% movement speed nerf

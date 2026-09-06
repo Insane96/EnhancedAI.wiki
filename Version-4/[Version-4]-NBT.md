@@ -2,7 +2,7 @@ These are the NBT Tags used to store data in mobs (e.g. how much sun resistance 
 
 # Drowned
 ## Sun Resistant Drowned (`sun_resistant_drowned`)
-* `time`: Ticks counting up until sun resistance wears off (when it reaches `ticks`)
+* `time`: Ticks counting up until sun resistance wears off (when it reaches `ticks`). It counts up only while the drowned is out of water, during the day and can see the sky; while it's in water it instead counts back down (by 4 per tick), so re-entering water "recharges" part of its sun resistance
 * `ticks`: This is the [`sun_resistant_drowned/ticks` data key](%5BVersion-4%5D-Data-Keys#sun_resistant_drowned) assigned to the drowned (the total amount of ticks it stays sun resistant for), also stored here since it's applied once per mob
 
 # Mobs
