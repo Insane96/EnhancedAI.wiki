@@ -1,3 +1,10 @@
+## Version 4
+* [[Data Keys|[Version-4]-Data Keys]]
+* [[Tags|[Version-4]-Tags]]
+* [[NBT|[Version-4]-NBT]]
+* [[JSON Config|[Version-4]-JSON-Config]]
+* [[Other|[Version-4]-Other]]
+
 ## Version 3
 * [[Data Keys|[Version-3]-Data Keys]]
 * [[Tags|[Version-3]-Tags]]
