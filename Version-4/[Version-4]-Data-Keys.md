@@ -207,6 +207,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `max_target_distance` (integer): The maximum distance from the target at which the mob can mine. Set to 0 to always mine
 * `time_to_break_multiplier` (decimal): Multiplier for the time a mob takes to break blocks. E.g. with 2, mobs will take twice the time to mine a block
 * `dimension_whitelist` (list of strings): List of dimensions where mobs can mine
+* `offhand` (boolean): If true (default), the mob uses the off-hand item to mine. If false, the main-hand item is used instead
 
 ## parkour
 * `can_parkour` (boolean): If true, the mob can leap over a few blocks
