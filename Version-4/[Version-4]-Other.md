@@ -63,7 +63,7 @@ Mobs affected by the Speed Bonus that spawn outside when it's not a full moon ge
 Bees, phantoms, sea creatures, skeletons, spiders, vexes and zombies spawn with randomized size (scale attribute)
 
 ### Overworld Skeletons / Zombies
-Overworld skeletons and zombies have a chance to spawn with armor and enchanted equipment (the deeper the more likely), and skeletons get reduced shooting inaccuracy on hard difficulty
+Overworld skeletons and zombies have a chance to spawn with armor and enchanted equipment (the deeper the more likely), and skeletons get reduced shooting inaccuracy on hard difficulty. If Insane's Survival Overhaul is installed, zombies get its Copper equipment instead of the vanilla one
 
 ### Zombies
 Zombies have a chance to spawn as miners, increasing with depth, only in overworld caves

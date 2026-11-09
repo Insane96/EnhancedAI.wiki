@@ -4,6 +4,9 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 - `breakable_by_ravager`: Blocks the Ravager can break through to reach its target (leaves are already included)
 - `miner_blacklist`: Blocks Miner Mobs cannot mine (or a whitelist instead, if the option is inverted)
 
+## miner
+- `miner/has_correct_tool`: Blocks that have a correct tool to mine them (by default the `minecraft:mineable/*` tags). With the `MATCHING_TOOL` tool requirement, Miner Mobs need the matching tool for these blocks, while blocks not in this tag (e.g. glass, wool) can be mined with any tool
+
 # Damage Types Tags
 - `doesnt_trigger_bite`: Damage types that don't trigger Biting Mobs' counter-bite
 
@@ -59,6 +62,7 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 - `mobs/can_run_from_explosions`: Mobs that run away from exploding creepers/TNT
 - `mobs/can_sprint`: Mobs given the ability to move faster in multiple ways (climbing, swimming, etc)
 - `mobs/drowning_targets`: Mobs that grab their target and drag it underwater to drown it
+- `mobs/healed_by_snowballs`: Mobs that get healed when hit by a snowball
 - `mobs/leaders`: "Leader" mobs with a high chance to call reinforcements, like vanilla zombies but better
 - `mobs/melee_attacking`: Mobs whose melee attacks use the attack speed attribute instead of vanilla's system
 - `mobs/panic_on_fire`: Mobs that panic when they catch fire
@@ -122,12 +126,14 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 ## snow_golem
 - `snow_golem/damaging_snowballs`: Snow golems whose snowballs deal damage
 - `snow_golem/freezing_snowballs`: Snow golems whose snowballs freeze the entities they hit
-- `snow_golem/healed_by_snowballs`: Snow golems that get healed when hit by a snowball
 
 ## villager
 - `villager/alert_protectors`: Villagers that, when panicking, alert their protectors within range
 - `villager/can_attack`: Villagers given the ability to fight back (base damage 4)
+- `villager/can_repair_golems`: Villagers that can repair golems, if their profession is in the `can_repair_golems` villager profession tag. Only works with entities that extend vanilla Villagers
+- `villager/eats_to_heal`: Villagers that eat food from their inventory to heal when wounded. Only works with entities that extend vanilla Villagers
 - `villager/protectors`: Mobs considered villagers' "protectors", alerted and made to target the hostile
+- `villager/repairable_golems`: Golems that can be repaired by villagers
 
 ## witch
 - `witch/better_potion_throwing`: Witches that throw potions farther, faster and with more potion variety
@@ -151,6 +157,10 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 
 # Items Tags
 - `valid_fisher_rods`: Fishing rods considered valid for automatic equipping by fisher mobs
+- `villager/healing_food`: Food villagers can eat to heal (by default bread, carrot, potato and beetroot)
+
+# Villager Professions Tags
+- `can_repair_golems`: Professions that can repair golems (by default armorer, toolsmith and weaponsmith)
 
 # MPR Integration Data Pack Tags
 These tags exist only if Mobs Properties Randomness is installed, as they're defined in Enhanced AI's integrated data pack (not in the core mod), and are used to apply the [Data Pack](%5BVersion-4%5D-Other#data-pack) bonuses.

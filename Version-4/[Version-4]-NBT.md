@@ -1,6 +1,14 @@
-These are the NBT Tags used to store data in mobs (e.g. how much sun resistance left has a drowned). These should be read only unless stated otherwise. The NBT Data is stored under mod's namespace `enhancedai` in ForgeData; for example drowned's sun resistance left would be in: `{ForgeData:{enhancedai:{sun_resistant_drowned:{time: 123}}}}`
+These are the NBT Tags used to store data in mobs (e.g. how much sun resistance left has a drowned). These should be read only unless stated otherwise. The NBT Data is stored under mod's namespace `enhancedai` in NeoForgeData; for example drowned's sun resistance left would be in: `{NeoForgeData:{enhancedai:{sun_resistant_drowned:{time: 123}}}}`
+
+# Creeper
+## Creeper Swell (`creeper_swell`)
+* `angry_applied`: Boolean that is true when the angry creeper changes have already been applied to the creeper, so they're not applied again when it's reloaded
+* `blow_up_on_death_guard`: Boolean that is true when the creeper has already exploded on death
 
 # Drowned
+## Better Drowned Swim Up (`better_drowned_swim_up`)
+* `leap_push_ticks`: Ticks left during which the push of the leap towards the target keeps being applied
+
 ## Sun Resistant Drowned (`sun_resistant_drowned`)
 * `time`: Ticks counting up until sun resistance wears off (when it reaches `ticks`). It counts up only while the drowned is out of water, during the day and can see the sky; while it's in water it instead counts back down (by 4 per tick), so re-entering water "recharges" part of its sun resistance
 * `ticks`: This is the [`sun_resistant_drowned/ticks` data key](%5BVersion-4%5D-Data-Keys#sun_resistant_drowned) assigned to the drowned (the total amount of ticks it stays sun resistant for), also stored here since it's applied once per mob

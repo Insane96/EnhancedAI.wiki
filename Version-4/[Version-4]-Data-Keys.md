@@ -1,9 +1,10 @@
-These are all the data keys available for the /enhancedai command (or MPR property/condition). The data id is the feature name (e.g. `animals_scared_attack`) and the data name (e.g. `neutral`), so `enhancedai:animals_scared_attack/neutral`
+These are all the data keys available for the /enhancedai command (or MPR property/condition). The data id is the feature name (e.g. `animal_scared_attack`) and the data name (e.g. `neutral`), so `enhancedai:animal_scared_attack/neutral`
 
 # Index
 ## Animals
-- [animals_scared_attack](#animals_scared_attack)
+- [animal_scared_attack](#animal_scared_attack)
 - [animals_panic](#animals_panic)
+- [not_tempted_animals](#not_tempted_animals)
 ## Blaze
 - [blaze_attack](#blaze_attack)
 ## Bugs
@@ -18,7 +19,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [drowning_targets](#drowning_targets)
 - [sun_resistant_drowned](#sun_resistant_drowned)
 ## Ghast
-- [ghast](#ghast)
+- [ghast_shooting](#ghast_shooting)
 ## Illager
 - [pillager_shoot](#pillager_shoot)
 ## Mobs
@@ -30,14 +31,15 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [fisher_mobs](#fisher_mobs)
 - [miner_mobs](#miner_mobs)
 - [parkour](#parkour)
+- [patrol](#patrol)
 - [pearler_mobs](#pearler_mobs)
 - [pick_up_and_throw](#pick_up_and_throw)
 - [riding](#riding)
 - [sprint](#sprint)
 - [targeting](#targeting)
-- [teleport_anti_cheese](#teleport_anti_cheese)
+- [teleport_anti-cheese](#teleport_anti-cheese)
 - [teleport_to_target](#teleport_to_target)
-- [throwing_web](#throwing_web)
+- [web_thrower](#web_thrower)
 - [air_steal](#air_steal)
 - [biting_mobs](#biting_mobs)
 - [fire_immune_ticks](#fire_immune_ticks)
@@ -46,7 +48,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [jump](#jump)
 - [leaders](#leaders)
 - [open_doors](#open_doors)
-- [panic](#panic)
+- [panic_on_fire](#panic_on_fire)
 - [random_stroll](#random_stroll)
 - [shielding](#shielding)
 ## Shulker
@@ -62,15 +64,22 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [snow_golems_damaging_snowballs](#snow_golems_damaging_snowballs)
 ## Villager
 - [villager_attacking](#villager_attacking)
+- [villager_eat_to_heal](#villager_eat_to_heal)
+- [villager_golem_repair](#villager_golem_repair)
+## Warden
+- [warden_darkness_range](#warden_darkness_range)
+- [warden_listen_range](#warden_listen_range)
+- [warden_sonic_boom_range](#warden_sonic_boom_range)
 ## Witch
 - [allied_monsters](#allied_monsters)
 - [dark_art](#dark_art)
+- [thirsty_witches](#thirsty_witches)
 - [witch_potion_throwing](#witch_potion_throwing)
 
 # Animals
 [Back to Index](#index)
 
-## animals_scared_attack
+## animal_scared_attack
 * `neutral` (boolean): If true, the animal is neutral, so will attack when provoked
 * `hostile` (boolean): If true, the animal will attack the nearest player. Also follow range is reduced by 50%. `player_scared` is set to false and `neutral` is set to true.
 * `player_scared` (boolean): If true, the animal will flee from players
@@ -84,6 +93,9 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 
 ## animals_panic
 * `panic_speed_mod` (decimal): Animal's speed will be multiplied by this value when panicking
+
+## not_tempted_animals
+* `not_tempted` (boolean): If true, the animal is not tempted by food. Setting it back to false at runtime doesn't give the tempt goal back
 
 # Blaze
 [Back to Index](#index)
@@ -124,7 +136,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `breach_horizontal_range` (decimal): Horizontal range for breach behavior
 * `beta_strafe` (boolean): If true, enables beta-style strafing behavior
 * `beta_left_strafe` (boolean): If true, the creeper will strafe to the left in beta style, otherwise to the right
-* `blow_up_on_death` (boolean): If true, the creeper will explode when it despawns
+* `blow_up_on_death` (enum): Whether the creeper explodes on death. Valid values: 'NO', 'CHARGED_ONLY' (only if charged), 'YES'. Angry creepers can also explode on death regardless of this value (by default config). Being an enum, when changed via MPR's `enhancedai:change_data` property it must be set with `string_value`, not `value`
 * `force_explode` (boolean): If true, forces the creeper to explode when starts swelling
 * `angry` (boolean): If true, the creeper becomes angry with modified properties. Angry creepers take slightly more time to explode, have bigger explosion range, will have particle, name, a different sound and will blow up on death (by default config)
 * `explosion_sound` (string): The sound to play when the creeper explodes. Valid values: 'none' (normal explosion sound), 'cena' (john cena theme, default for angry creepers), 'wtf_boom' (self-explanatory), 'old' old explosion sound.
@@ -147,10 +159,10 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 # Ghast
 [Back to Index](#index)
 
-## ghast
+## ghast_shooting
 * `attack_cooldown` (integer): Ticks between each attack
 * `fireballs_shot` (integer): How many fireballs ghast shoot in rapid succession before cooldown
-* `shot_when_not_seen` (boolean): If true, ghast will shoot fireballs even when not seeing the target; when it can't see the target, the cooldown between bursts is divided by 4, making it shoot much more often
+* `shoot_when_not_seen` (boolean): If true, ghast will shoot fireballs even when not seeing the target; when it can't see the target, the cooldown between bursts is divided by 4, making it shoot much more often
 
 # Illager
 [Back to Index](#index)
@@ -179,6 +191,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 ## climbing
 * `can_climb_ladders` (boolean): If true, the mob can climb ladders and similar blocks
 * `can_climb_walls` (boolean): If true, the mob can climb walls like spiders
+* `climbable_search_radius` (integer): Horizontal radius in which the mob looks for a ladder or similar block to reach a target that's higher up and can't be reached
 
 ## falling_shockwave
 * `jump_strength` (decimal): The strength of the jump when performing a shockwave
@@ -202,7 +215,13 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 
 ## miner_mobs
 * `miner` (boolean): If true, the mob can mine blocks to reach the target
-* `tool_requirement` (enum): Tool requirement for mining. Valid values: 'NONE' (no item required), 'ANY_TOOL' (any tool in off-hand), 'CORRECT_TOOL_FOR_REQUIRED' (correct tool only for blocks that require it), 'CORRECT_TOOL_FOR_ANY_BLOCK' (correct tool for any block). Being an enum, when changed via MPR's `enhancedai:change_data` property it must be set with `string_value`, not `value`
+* `tool_requirement` (enum): Tool requirement for mining. Valid values:
+  * 'NO_TOOL': can mine any block, even with an empty hand
+  * 'ANY_TOOL': needs any tool (pickaxe, axe, shovel, hoe), then can mine any block
+  * 'HARVEST': can mine blocks that drop without a tool with anything, needs the correct tool for blocks that require it (e.g. dirt, planks and glass with anything, stone only with a pickaxe)
+  * 'MATCHING_TOOL': needs the tool matching the block (e.g. dirt only with a shovel, planks only with an axe, stone only with a pickaxe). Blocks not in the `enhancedai:miner/has_correct_tool` block tag (e.g. glass, wool) can be mined with any tool
+
+  The old names 'NONE', 'CORRECT_TOOL_FOR_REQUIRED' and 'CORRECT_TOOL_FOR_ANY_BLOCK' are still accepted and mean 'NO_TOOL', 'HARVEST' and 'MATCHING_TOOL' respectively. Being an enum, when changed via MPR's `enhancedai:change_data` property it must be set with `string_value`, not `value`
 * `max_y` (integer): Mobs can mine from the bottom of the world to this Y level
 * `max_target_distance` (integer): The maximum distance from the target at which the mob can mine. Set to 0 to always mine
 * `time_to_break_multiplier` (decimal): Multiplier for the time a mob takes to break blocks. E.g. with 2, mobs will take twice the time to mine a block
@@ -211,6 +230,11 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 
 ## parkour
 * `can_parkour` (boolean): If true, the mob can leap over a few blocks
+
+## patrol
+* `patrol` (boolean): If true, the mob moves back to its patrol position when it gets too far away from it
+* `pos` (block position): The position the mob moves back to. By default it's where the mob spawned. Stored as a long
+* `range` (decimal): How far from `pos` the mob can get before moving back
 
 ## pearler_mobs
 * `inaccuracy` (integer): Inaccuracy when throwing the ender pearl. The higher the value, the less accurate
@@ -239,13 +263,13 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `alert_range` (integer): Range at which mobs will alert others of the same type when attacked
 * `can_be_alerted` (boolean): If true, this mob can be alerted by a nearby mob of the same type that was attacked
 
-## teleport_anti_cheese
+## teleport_anti-cheese
 * `use_teleport_anti_cheese` (boolean): If true, the mob will teleport the target near them after being unable to reach them
 
 ## teleport_to_target
 * `can_teleport` (string): Entity type tag of mobs that can be mounted by this mob. Set to empty string to disable. Defaults to `enhancedai:mobs/teleport_to_target/can_be_teleported`
 
-## throwing_web
+## web_thrower
 * `web_thrower` (boolean): If true, the mob can throw webs at targets
 * `poisonous_web` (boolean): If true, the webs will poison entities like cave spider attacks
 * `place_web_on_block_hit` (boolean): If true, places a cobweb when the web projectile hits a block
@@ -294,7 +318,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 ## open_doors
 * `can_open_doors` (boolean): If true, the mob can open and pass through doors
 
-## panic
+## panic_on_fire
 * `panic_on_fire` (boolean): If true, the mob will panic and try to find water when on fire
 
 ## random_stroll
@@ -358,6 +382,42 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `attack_below_reputation` (integer): Villagers will attack players with reputation below this value
 * `speed_multiplier` (decimal): Speed modifier applied to the villager when attacking
 
+## villager_eat_to_heal
+* `health_threshold` (decimal): The villager eats only when its health is below this percentage of max health
+* `heal_multiplier` (decimal): Health healed by a meal is the food's nutrition multiplied by this value
+* `meal_cooldown` (integer): Ticks between two meals
+* `min_food_points_to_keep` (integer): The villager won't eat if that would bring the food points in its inventory below this value. Food points are what villagers use to breed (bread is worth 4, carrots, potatoes and beetroots 1)
+
+## villager_golem_repair
+Set on villagers:
+* `repair_amount` (decimal): Health restored by a repair
+* `repair_cooldown` (integer): Ticks between two repairs of the same villager
+* `repair_radius` (integer): How many blocks away the villager looks for golems to repair
+
+Set on golems:
+* `health_threshold` (decimal): The golem is repaired only when its health is below this percentage of max health
+* `repair_player_created` (boolean): If true, the golem is repaired even if built by a player
+* `seeks_repair` (boolean): If true, the golem walks to the closest villager able to repair it when badly damaged and not fighting, and waits there
+* `seek_health_threshold` (decimal): The golem looks for a villager only when its health is below this percentage of max health
+* `seek_radius` (integer): How many blocks away the golem looks for a villager able to repair it
+* `seek_speed` (decimal): Movement speed multiplier of the golem when walking to a villager
+* `seek_retry_cooldown` (integer): Ticks the golem waits before looking for a villager again after giving up
+
+Set on both villagers and golems:
+* `enemy_check_radius` (integer): The golem is not repaired if an enemy is within this many blocks of the villager or of the golem, even if not visible
+
+# Warden
+[Back to Index](#index)
+
+## warden_darkness_range
+* `range` (integer): The range in which the warden applies the darkness effect. Vanilla is 20
+
+## warden_listen_range
+* `range` (integer): The distance at which vibrations reach the warden. Vanilla is 16
+
+## warden_sonic_boom_range
+* `range` (integer): The max distance from the target at which the warden can use the sonic boom. Vanilla is 15 horizontal and 20 vertical
+
 # Witch
 [Back to Index](#index)
 
@@ -366,6 +426,15 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 
 ## dark_art
 * `dark_arts` (boolean): If true, witches can perform dark arts rituals
+
+## thirsty_witches
+* `custom_drink_distance_safe` (decimal): When the witch is this many blocks away from the player, it can drink the potions in the 'Drinkable potions if targeting player' config option
+* `healing_chance` (decimal): Chance for the witch to drink a healing potion when not at full health
+* `healing_threshold` (decimal): Below this percentage of health, the witch will try to drink healing potions
+* `strong_healing_threshold` (decimal): Below this percentage of health, the witch will drink strong healing potions instead of normal ones
+* `water_breathing_chance` (decimal): Chance each tick for the witch to drink a water breathing potion when in water and its air meter is at half
+* `fire_resistance_chance` (decimal): Chance each tick for the witch to drink a fire resistance potion when on fire
+* `milk_chance` (decimal): Chance each tick for the witch to drink milk when it has a negative effect
 
 ## witch_potion_throwing
 * `lingering_chance` (decimal): Chance for the potions thrown by the witch to be lingering
