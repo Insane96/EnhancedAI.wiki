@@ -14,6 +14,7 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 ## animal
 - `animal/can_ignore_food_temptation`: Animals that have their food temptation goal removed
 - `animal/can_panic`: Animals that panic when another animal of the same type is attacked
+- `animal/stay_near_dismount`: Tamed animals that don't wander too far away from where the player dismounted them (Stay Near Dismount)
 
 ### scared_attack
 - `animal/scared_attack/can_be_hostile`: Animals that can become hostile towards the player instead of fleeing
@@ -26,7 +27,7 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 ## config
 - `config/can_attack_iron_golem`: Custom Targeting tag to make certain mobs attack Iron Golems
 - `config/can_attack_villagers`: Custom Targeting tag to make certain mobs attack Villagers
-- `config/hostile_horses`: Custom Targeting tag to make Skeleton/Zombie Horses hostile towards players
+- `config/hostile_horses`: Skeleton and Zombie Horses. Not used by default anymore (since 4.3.2.0 horses are no longer hostile towards players); add a `custom_hostile` entry with `#enhancedai:config/hostile_horses` as `attacker` to make them hostile again
 
 ## creeper
 - `creeper/can_launch`: Creepers that can catch fire and launch themselves towards their target
@@ -55,6 +56,7 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 - `mobs/can_equip_shield`: Mobs that can equip and use a shield to negate damage
 - `mobs/can_flee`: Mobs that can flee away from their target
 - `mobs/can_jump_in_place`: Mobs that can jump in place if their target is above them
+- `mobs/can_lunge`: Mobs that can lunge at their target when attacking in melee (Lunge at Target)
 - `mobs/can_mine`: Mobs that can spawn with the ability to mine blocks to reach their target
 - `mobs/can_open_doors`: Mobs given the ability to open doors
 - `mobs/can_parkour`: Mobs that can leap over a few blocks (parkour) to overcome obstacles
@@ -65,7 +67,7 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 - `mobs/healed_by_snowballs`: Mobs that get healed when hit by a snowball
 - `mobs/leaders`: "Leader" mobs with a high chance to call reinforcements, like vanilla zombies but better
 - `mobs/melee_attacking`: Mobs whose melee attacks use the attack speed attribute instead of vanilla's system
-- `mobs/panic_on_fire`: Mobs that panic when they catch fire
+- `mobs/panic_on_fire`: Mobs that panic when they catch fire (unless they have Fire Resistance)
 - `mobs/random_stroll`: Mobs affected by the custom random stroll behavior
 - `mobs/swim_speed_multiplier`: Mobs whose swimming speed is based on the swim speed attribute instead of movement speed
 
@@ -110,6 +112,9 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 - `mobs/vehicle_anti_cheese/break_vehicle`: Mobs given an AI to break vehicles to prevent the player from escaping
 - `mobs/vehicle_anti_cheese/prevent_riding`: Mobs prevented from mounting vehicles in the `valid_vehicles` tag
 - `mobs/vehicle_anti_cheese/valid_vehicles`: Vehicles considered valid for anti-cheese purposes (mounting or breaking)
+
+## phantom
+- `phantom/grab_targets`: Phantoms that grab the entities they hit and carry them in the air (Grabbing Phantoms)
 
 ## shulker
 - `shulker/apply_armor_modifiers`: Shulkers given a variable armor bonus based on their shell state

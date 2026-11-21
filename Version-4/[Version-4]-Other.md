@@ -54,7 +54,7 @@ Small animals (e.g. chickens, rabbits) get a 30% attack damage nerf
 Drowned deal 50% less damage with tridents
 
 ### Deepness Buff
-Mobs spawned in overworld caves get bonus max health and X-Ray follow range the deeper they are (below Y 64, up to bedrock)
+Mobs spawned in overworld caves get bonus max health and X-Ray follow range the deeper they are (below Y 64, up to bedrock). Mobs spawning in water (e.g. Guardians and other aquatic mobs) don't count as being in a cave, so they don't get the bonus
 
 ### Outside Nerf
 Mobs affected by the Speed Bonus that spawn outside when it's not a full moon get reduced follow range and X-Ray follow range
@@ -66,7 +66,7 @@ Bees, phantoms, sea creatures, skeletons, spiders, vexes and zombies spawn with 
 Overworld skeletons and zombies have a chance to spawn with armor and enchanted equipment (the deeper the more likely), and skeletons get reduced shooting inaccuracy on hard difficulty. If Insane's Survival Overhaul is installed, zombies get its Copper equipment instead of the vanilla one
 
 ### Zombies
-Zombies have a chance to spawn as miners, increasing with depth, only in overworld caves
+Zombies have a chance to spawn as miners, increasing with depth, only in overworld caves (not when spawning in water)
 
 ### Baby Zombies
 Baby zombies are disabled (converted to adults on spawn)

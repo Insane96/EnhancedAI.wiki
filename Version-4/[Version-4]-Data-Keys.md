@@ -5,6 +5,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [animal_scared_attack](#animal_scared_attack)
 - [animals_panic](#animals_panic)
 - [not_tempted_animals](#not_tempted_animals)
+- [stay_near_dismount](#stay_near_dismount)
 ## Blaze
 - [blaze_attack](#blaze_attack)
 ## Bugs
@@ -29,6 +30,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [climbing](#climbing)
 - [falling_shockwave](#falling_shockwave)
 - [fisher_mobs](#fisher_mobs)
+- [lunge_at_target](#lunge_at_target)
 - [miner_mobs](#miner_mobs)
 - [parkour](#parkour)
 - [patrol](#patrol)
@@ -51,6 +53,8 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [panic_on_fire](#panic_on_fire)
 - [random_stroll](#random_stroll)
 - [shielding](#shielding)
+## Phantom
+- [grabbing_phantoms](#grabbing_phantoms)
 ## Shulker
 - [shulker_attack](#shulker_attack)
 - [shulker_bullets](#shulker_bullets)
@@ -97,6 +101,9 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 ## not_tempted_animals
 * `not_tempted` (boolean): If true, the animal is not tempted by food. Setting it back to false at runtime doesn't give the tempt goal back
 
+## stay_near_dismount
+* `dismount_pos` (block position): The position the animal doesn't wander farther than `range` (feature config, default 10) blocks from. Set when a player dismounts the animal and removed when a player mounts it. While leashed it follows the animal, so it becomes where the animal gets unleashed. Stored as a long
+
 # Blaze
 [Back to Index](#index)
 
@@ -138,7 +145,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `beta_left_strafe` (boolean): If true, the creeper will strafe to the left in beta style, otherwise to the right
 * `blow_up_on_death` (enum): Whether the creeper explodes on death. Valid values: 'NO', 'CHARGED_ONLY' (only if charged), 'YES'. Angry creepers can also explode on death regardless of this value (by default config). Being an enum, when changed via MPR's `enhancedai:change_data` property it must be set with `string_value`, not `value`
 * `force_explode` (boolean): If true, forces the creeper to explode when starts swelling
-* `angry` (boolean): If true, the creeper becomes angry with modified properties. Angry creepers take slightly more time to explode, have bigger explosion range, will have particle, name, a different sound and will blow up on death (by default config)
+* `angry` (boolean): If true, the creeper becomes angry with modified properties. Angry creepers take slightly more time to explode, have bigger explosion range, 50% knockback resistance, will have particle, name, a different sound and will blow up on death (by default config)
 * `explosion_sound` (string): The sound to play when the creeper explodes. Valid values: 'none' (normal explosion sound), 'cena' (john cena theme, default for angry creepers), 'wtf_boom' (self-explanatory), 'old' old explosion sound.
 
 ## disable_falling_swelling
@@ -212,6 +219,15 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `fish_range` (decimal): Range at which the mob will fish targets
 * `attack_range` (decimal): Range at which the mob will stop fishing and attack the target
 * `inaccuracy` (integer): The higher the value, the less accurate the fishing rod throw is
+
+## lunge_at_target
+* `can_lunge` (boolean): If true, the mob stops for a moment and then lunges at its target when in range. Only while attacking in melee, on land, with the target in sight and not more than 1.5 blocks higher or lower
+* `min_distance` (decimal): Minimum distance from the target to lunge
+* `max_distance` (decimal): Maximum distance from the target to lunge
+* `cooldown` (integer): Ticks after landing before the mob can lunge again. By default 160/100/80 (Easy/Normal/Hard), set when the mob spawns
+* `wind_up_ticks` (integer): Ticks the mob stands still (kicking up running particles) before lunging. 0 to lunge immediately
+* `horizontal_strength_multiplier` (decimal): The horizontal strength is calculated so that the mob lands right in front of the target, then multiplied by this value
+* `vertical_strength` (decimal): Vertical speed of the lunge
 
 ## miner_mobs
 * `miner` (boolean): If true, the mob can mine blocks to reach the target
@@ -319,7 +335,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `can_open_doors` (boolean): If true, the mob can open and pass through doors
 
 ## panic_on_fire
-* `panic_on_fire` (boolean): If true, the mob will panic and try to find water when on fire
+* `panic_on_fire` (boolean): If true, the mob will panic and try to find water when on fire. Mobs with Fire Resistance don't panic
 
 ## random_stroll
 * `random_stroll_chance_multiplier` (decimal): Multiplies the chance for a mob to randomly stroll (lower values = higher chance)
@@ -327,6 +343,13 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 ## shielding
 * `has_shield_been_given` (boolean): Internal flag to track if the mob has been given a shield
 * `last_hurt_by_axe` (long): Tracks when the mob was last hurt by an axe (used for shield breaking cooldown)
+
+# Phantom
+[Back to Index](#index)
+
+## grabbing_phantoms
+* `grab_targets` (boolean): If true, the phantom grabs the entities it hits and carries them in the air until the grabbed entity hits it back (also with projectiles). Grabbed entities hang below the phantom, can't dismount and take no damage from the phantom while carried. Creative and spectator players are not grabbed
+* `slow_falling_duration` (integer): Ticks of Slow Falling given to the entities hit and released by the phantom. 0 to disable
 
 # Shulker
 [Back to Index](#index)
