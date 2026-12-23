@@ -53,6 +53,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 - [panic_on_fire](#panic_on_fire)
 - [random_stroll](#random_stroll)
 - [shielding](#shielding)
+- [wetting_attacks](#wetting_attacks)
 ## Phantom
 - [grabbing_phantoms](#grabbing_phantoms)
 ## Shulker
@@ -145,7 +146,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `beta_left_strafe` (boolean): If true, the creeper will strafe to the left in beta style, otherwise to the right
 * `blow_up_on_death` (enum): Whether the creeper explodes on death. Valid values: 'NO', 'CHARGED_ONLY' (only if charged), 'YES'. Angry creepers can also explode on death regardless of this value (by default config). Being an enum, when changed via MPR's `enhancedai:change_data` property it must be set with `string_value`, not `value`
 * `force_explode` (boolean): If true, forces the creeper to explode when starts swelling
-* `angry` (boolean): If true, the creeper becomes angry with modified properties. Angry creepers take slightly more time to explode, have bigger explosion range, 50% knockback resistance, will have particle, name, a different sound and will blow up on death (by default config)
+* `angry` (boolean): If true, the creeper becomes angry with modified properties. Angry creepers take slightly more time to explode, have bigger explosion range, 50% knockback resistance, drop 4x loot, will have particle, name, a different sound and will blow up on death (by default config)
 * `explosion_sound` (string): The sound to play when the creeper explodes. Valid values: 'none' (normal explosion sound), 'cena' (john cena theme, default for angry creepers), 'wtf_boom' (self-explanatory), 'old' old explosion sound.
 
 ## disable_falling_swelling
@@ -158,7 +159,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 [Back to Index](#index)
 
 ## drowning_targets
-* `drowning_targets` (boolean): If true, the drowned will try to pick up and drown players with low air
+* `drowning_targets` (boolean): If true, the mob picks up its target when it has low air and drags it underwater to drown it. Players can't dismount while being drowned
 
 ## sun_resistant_drowned
 * `ticks` (integer): Ticks before the drowned stops being sun resistant
@@ -221,7 +222,7 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `inaccuracy` (integer): The higher the value, the less accurate the fishing rod throw is
 
 ## lunge_at_target
-* `can_lunge` (boolean): If true, the mob stops for a moment and then lunges at its target when in range. Only while attacking in melee, on land, with the target in sight and not more than 1.5 blocks higher or lower
+* `can_lunge` (boolean): If true, the mob stops for a moment and then lunges at its target when in range. Only while attacking in melee, on land, with the target in sight and not more than 1.5 blocks higher or lower. By default 30% of the mobs in the `enhancedai:mobs/can_lunge` tag can lunge, rolled when they spawn
 * `min_distance` (decimal): Minimum distance from the target to lunge
 * `max_distance` (decimal): Maximum distance from the target to lunge
 * `cooldown` (integer): Ticks after landing before the mob can lunge again. By default 160/100/80 (Easy/Normal/Hard), set when the mob spawns
@@ -344,11 +345,14 @@ These are all the data keys available for the /enhancedai command (or MPR proper
 * `has_shield_been_given` (boolean): Internal flag to track if the mob has been given a shield
 * `last_hurt_by_axe` (long): Tracks when the mob was last hurt by an axe (used for shield breaking cooldown)
 
+## wetting_attacks
+* `wetting_attacks` (boolean): If true, the mob wets the entities it hits, in melee and with projectiles. Being wet does nothing on its own, but other mods can use it (e.g. Insane's Survival Overhaul puts out fire)
+
 # Phantom
 [Back to Index](#index)
 
 ## grabbing_phantoms
-* `grab_targets` (boolean): If true, the phantom grabs the entities it hits and carries them in the air until the grabbed entity hits it back (also with projectiles). Grabbed entities hang below the phantom, can't dismount and take no damage from the phantom while carried. Creative and spectator players are not grabbed
+* `grab_targets` (boolean): If true, the phantom grabs the entities it hits and carries them in the air until the grabbed entity hits it back (also with projectiles). Grabbed entities hang below the phantom (or sit on top if the 'Hang from below' config option is disabled), can't dismount and take no damage from the phantom while carried. Creative and spectator players are not grabbed. By default 75% of the phantoms can grab, rolled when they spawn
 * `slow_falling_duration` (integer): Ticks of Slow Falling given to the entities hit and released by the phantom. 0 to disable
 
 # Shulker

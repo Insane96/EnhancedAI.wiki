@@ -70,6 +70,7 @@ All these tags are under `enhancedai` namespace. Most of them are explained in t
 - `mobs/panic_on_fire`: Mobs that panic when they catch fire (unless they have Fire Resistance)
 - `mobs/random_stroll`: Mobs affected by the custom random stroll behavior
 - `mobs/swim_speed_multiplier`: Mobs whose swimming speed is based on the swim speed attribute instead of movement speed
+- `mobs/wetting_attacks`: Mobs that wet the entities they hit
 
 ### biting_mobs
 - `mobs/biting_mobs/can_bite`: Mobs that can bite back whoever hits them with a non-weapon attack

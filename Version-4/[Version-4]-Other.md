@@ -66,7 +66,7 @@ Bees, phantoms, sea creatures, skeletons, spiders, vexes and zombies spawn with 
 Overworld skeletons and zombies have a chance to spawn with armor and enchanted equipment (the deeper the more likely), and skeletons get reduced shooting inaccuracy on hard difficulty. If Insane's Survival Overhaul is installed, zombies get its Copper equipment instead of the vanilla one
 
 ### Zombies
-Zombies have a chance to spawn as miners, increasing with depth, only in overworld caves (not when spawning in water)
+Zombies have a chance to spawn as miners, increasing with depth, in overworld caves, and a 5% chance outside during full moons (never when spawning in water)
 
 ### Baby Zombies
 Baby zombies are disabled (converted to adults on spawn)
